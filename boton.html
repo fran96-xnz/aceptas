@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregunta Importante ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffd6e7;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+.carta{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4081;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#si{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+    <h1>¿Me quieres en tu vida? ❤️</h1>
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+const botonNo = document.getElementById("no");
+
+function moverBoton() {
+    const ancho = window.innerWidth - botonNo.offsetWidth;
+    const alto = window.innerHeight - botonNo.offsetHeight;
+
+    const x = Math.random() * ancho;
+    const y = Math.random() * alto;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+}
+
+botonNo.addEventListener("mouseover", moverBoton);
+botonNo.addEventListener("click", moverBoton);
+
+document.getElementById("si").addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:#ffd6e7;
+        font-family:Arial;
+    ">
+        <h1 style="color:#ff4081;font-size:3em;">
+            Sabía que dirías que sí ❤️
+        </h1>
+    </div>
+    `;
+});
+</script>
+
+</body>
+</html>
