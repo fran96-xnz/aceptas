@@ -23,6 +23,8 @@ body{
     border-radius:20px;
     text-align:center;
     box-shadow:0 0 20px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:2;
 }
 
 h1{
@@ -46,7 +48,8 @@ button{
 #no{
     background:#f44336;
     color:white;
-    position:absolute;
+    position:fixed;
+    z-index:999;
 }
 </style>
 </head>
@@ -56,8 +59,9 @@ button{
 <div class="carta">
     <h1>¿Me quieres en tu vida? ❤️</h1>
     <button id="si">Sí</button>
-    <button id="no">No</button>
 </div>
+
+<button id="no">No</button>
 
 <script>
 const botonNo = document.getElementById("no");
@@ -73,8 +77,23 @@ function moverBoton() {
     botonNo.style.top = y + "px";
 }
 
+// Posición inicial
+moverBoton();
+
+// PC
 botonNo.addEventListener("mouseover", moverBoton);
-botonNo.addEventListener("click", moverBoton);
+
+// Celular
+botonNo.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moverBoton();
+});
+
+// Por si llegan a tocarlo
+botonNo.addEventListener("click", function(e){
+    e.preventDefault();
+    moverBoton();
+});
 
 document.getElementById("si").addEventListener("click", () => {
     document.body.innerHTML = `
@@ -86,6 +105,7 @@ document.getElementById("si").addEventListener("click", () => {
         height:100vh;
         background:#ffd6e7;
         font-family:Arial;
+        text-align:center;
     ">
         <h1 style="color:#ff4081;font-size:3em;">
             Sabía que dirías que sí ❤️
